@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>LexBank - Analisador Léxico de Boletos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>LexBank</h1>
+        <p>Analisador Léxico e Validador de Boletos</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('gerador', this)">Gerador</button>
+        <button class="tab-btn" onclick="openTab('validador', this)">Validador</button>
+    </div>
+
+    <div class="content">
+
+        <!-- GERADOR -->
+        <div class="tab active" id="gerador">
+
+            <div class="form-group">
+                <label>Banco</label>
+                <input type="text" id="banco" placeholder="Ex: 341">
+            </div>
+
+            <div class="form-group">
+                <label>Nível</label>
+                <input type="text" id="nivel" placeholder="01 a 05">
+            </div>
+
+            <div class="form-group">
+                <label>Valor (somente números)</label>
+                <input type="text" id="valor" placeholder="Ex: 26000">
+            </div>
+
+            <button onclick="gerarCodigo()">
+                Gerar Código
+            </button>
+
+            <div class="result" id="resultadoGerador" style="display:none;">
+                <h3>Código Gerado</h3>
+
+                <div class="code-box" id="codigoGerado"></div>
+            </div>
+
+        </div>
+
+        <!-- VALIDADOR -->
+        <div class="tab" id="validador">
+
+            <div class="form-group">
+                <label>Digite o código</label>
+
+                <input type="text" id="codigoInput"
+                placeholder="34105.12345 67890.12345 67890.0000002600">
+            </div>
+
+            <button onclick="validarCodigo()">
+                Validar Código
+            </button>
+
+            <div class="result" id="resultadoValidacao" style="display:none;">
+                <h3>Resultado da Análise Léxica</h3>
+
+                <div id="status"></div>
+
+                <div id="tokens"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Projeto Acadêmico - Compiladores
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
